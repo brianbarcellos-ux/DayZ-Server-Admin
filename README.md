@@ -11,6 +11,10 @@ Windows may say "Windows protected your PC" because the program is new and not s
 
 It installs for your Windows user only (no admin needed) and adds a Start menu entry plus an optional desktop icon.
 
+## Manual
+
+The **[full manual](MANUAL.md)** explains installing, the first-time setup guide, every tab and button, opening router ports, finding your server in DayZ, and troubleshooting.
+
 ## What it does
 
 - **Setup guide** for the first server: where it runs, Steam sign-in, picking a map, opening router ports, and finding the server in DayZ.
@@ -37,4 +41,5 @@ You can also run it without building: `py -3 dayz_server_panel.py`
 | `build_exe.py`, `build_exe.bat` | Builds the exe and the installer |
 | `installer.iss` | Inno Setup script for the installer |
 | `icon/` | Program icon |
+| `MANUAL.md`, `docs/images/` | The user manual and its screenshots |
 | `README_friend.txt` | Short readme that ships with the program |

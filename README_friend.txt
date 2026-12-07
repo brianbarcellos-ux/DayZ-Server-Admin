@@ -24,5 +24,7 @@ The first time, a Setup guide opens and walks you through everything:
  - opening the ports in your router so friends can join,
  - finding your server in the DayZ launcher.
 You can open the guide again any time: Home, "Open the setup guide", or the Help tab.
+The full manual (every tab and button explained):
+https://github.com/brianbarcellos-ux/DayZ-Server-Admin/blob/main/MANUAL.md
 
 Settings are kept in your user folder, in .dayz_panel (uninstalling keeps them).

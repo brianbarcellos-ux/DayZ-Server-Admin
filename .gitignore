@@ -1,0 +1,15 @@
+# build output (upload the Setup.exe to a Release instead)
+dist/
+*.build/
+*.dist/
+*.onefile-build/
+build_log.txt
+share_log.txt
+__pycache__/
+# never upload keys or personal settings
+*_key
+*.pem
+id_*
+.dayz_panel/
+panel_url.txt
+share_link.*
