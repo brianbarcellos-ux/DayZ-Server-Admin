@@ -1,6 +1,6 @@
 # DayZ Server Admin
 
-A Windows program for setting up and running your own **DayZ server**, on this PC, on another Windows PC in your home, or on a Linux computer or VM. It's made for people who have never run a server before.
+A program for **Windows and Linux** that sets up and runs your own **DayZ server**: on this PC, on another Windows PC in your home, or on a Linux computer or VM. It's made for people who have never run a server before.
 
 ![icon](icon/dayz_server_admin_1024.png)
 
@@ -10,6 +10,8 @@ Get **DayZ Server Admin Setup.exe** from the [Releases](../../releases/latest) p
 Windows may say "Windows protected your PC" because the program is new and not signed: click **More info**, then **Run anyway**.
 
 It installs for your Windows user only (no admin needed) and adds a Start menu entry plus an optional desktop icon.
+
+**Linux:** get **DayZ-Server-Admin-x86_64.AppImage** from the same page, mark it executable (`chmod +x`), and double-click it. It runs on Ubuntu, Mint, Debian, Fedora, Arch, SteamOS and others, both on a gaming PC and on the server computer itself.
 
 ## Manual
 
@@ -28,10 +30,12 @@ Passwords are only used to connect and are never saved. Settings are kept in `%U
 
 ## Build it yourself
 
-You need Windows with Python 3.11 or newer. Double-click `build_exe.bat`.
+**Windows:** you need Python 3.11 or newer. Double-click `build_exe.bat`.
 It installs Nuitka, makes `dist\DayZ Server Admin.exe`, then installs Inno Setup (once) and makes `dist\DayZ Server Admin Setup.exe`.
 
-You can also run it without building: `py -3 dayz_server_panel.py`
+**Linux AppImage:** on any 64-bit Linux with internet, run `bash build_appimage.sh`. It bundles a portable Python with the program and makes `dist/DayZ-Server-Admin-x86_64.AppImage`.
+
+You can also run it without building: `py -3 dayz_server_panel.py` (Windows) or `python3 dayz_server_panel.py` (Linux, needs `pip install paramiko`).
 
 ## Files
 
@@ -39,7 +43,8 @@ You can also run it without building: `py -3 dayz_server_panel.py`
 |---|---|
 | `dayz_server_panel.py` | The whole program (one file) |
 | `build_exe.py`, `build_exe.bat` | Builds the exe and the installer |
-| `installer.iss` | Inno Setup script for the installer |
+| `installer.iss` | Inno Setup script for the Windows installer |
+| `build_appimage.sh` | Builds the Linux AppImage |
 | `icon/` | Program icon |
 | `MANUAL.md`, `docs/images/` | The user manual and its screenshots |
 | `README_friend.txt` | Short readme that ships with the program |

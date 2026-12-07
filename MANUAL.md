@@ -1,6 +1,6 @@
 # DayZ Server Admin: User Manual
 
-**Manual version 1 (first draft)** · Program version 1.0 (test) · For Windows 10 and 11
+**Manual version 1.1** · Program version 1.1 (test) · For Windows 10/11 and Linux
 
 This manual explains everything in DayZ Server Admin: installing it, setting up your first server, letting friends join, and what every tab and button does. You don't need any experience with servers. Words in **bold** are exactly what you see on screen.
 
@@ -35,7 +35,7 @@ This manual explains everything in DayZ Server Admin: installing it, setting up 
 
 | | Minimum | Better |
 |---|---|---|
-| **Windows** | Windows 10 or 11, 64-bit | |
+| **Computer** | Windows 10 or 11, 64-bit, **or** a 64-bit Linux (Ubuntu, Mint, Debian, Fedora, Arch, SteamOS and others) | |
 | **Steam account** | One that **owns DayZ**. The server and Workshop mods only download with it. | |
 | **Memory (RAM)** for the server | 8 GB free | 12 to 16 GB for big modded maps (Deer Isle, Namalsk, Badlands) |
 | **Disk space** | 25 GB for the server and a plain map | 60 GB or more with mods and backups |
@@ -57,7 +57,14 @@ The server can run **on the same PC you play on**, on **another Windows PC** in 
 
 **Without installing:** the release also has a **.zip**. Unzip it anywhere and double-click **DayZ Server Admin.exe**.
 
-**When it starts:** a black window opens first. Leave it open; it is the program's engine. Then the panel opens in its own window. **Closing the black window closes the panel.**
+**On Linux:** download **DayZ-Server-Admin-x86_64.AppImage** from the same Releases page.
+1. Right-click it, then **Properties → Permissions**, and tick **Allow executing file as program**. Or, in a terminal: `chmod +x DayZ-Server-Admin-x86_64.AppImage`.
+2. Double-click it, or run `./DayZ-Server-Admin-x86_64.AppImage` in a terminal.
+3. If it doesn't start, install FUSE once (Ubuntu 24.04: `sudo apt install libfuse2t64`; older Ubuntu or Mint: `sudo apt install libfuse2`), or start it with `--appimage-extract-and-run` after the file name.
+
+It works on a Linux gaming PC and on the Linux server computer itself. The panel window opens in Chrome, Chromium, Edge or Brave if one is installed, otherwise in your normal browser. Settings are kept in `~/.dayz_panel`.
+
+**When it starts:** a black window (a terminal, on Linux) opens first. Leave it open; it is the program's engine. Then the panel opens in its own window. **Closing the black window closes the panel.**
 
 **Uninstalling:** go to Windows **Settings → Apps**, find **DayZ Server Admin** and click **Uninstall**. Your saved server list and AI settings stay in `C:\Users\<you>\.dayz_panel`, so a reinstall finds them again. Delete that folder by hand if you want them gone.
 
@@ -239,7 +246,7 @@ With **Advanced tools** on, each profile also has its own control buttons. Windo
 
 ### Set up this PC as a server PC
 
-*Windows only, and only needed on the PC that runs the server when you manage it from a different PC.*
+*Only needed on the computer that runs the server, when you manage it from a different PC. On Linux it installs and turns on the OpenSSH server instead (see [section 14](#c-on-this-linux-pc)).*
 
 | Button | What it does |
 |---|---|
@@ -450,7 +457,7 @@ The AI reads your server's status, logs and settings, and can make changes **wit
 | 24 GB | qwen3.8:27b |
 | 32 GB or more | qwen3.5:35b-a3b |
 
-It works with **NVIDIA** (CUDA), **AMD** and **Intel** (Vulkan) cards. With none of those it runs on the CPU, which is slower. Bigger models understand more but download more: from about 1 GB to about 22 GB.
+It works with **NVIDIA** (CUDA), **AMD** and **Intel** (Vulkan) cards, on Windows and Linux. With none of those it runs on the CPU, which is slower. On Linux, NVIDIA cards need the NVIDIA driver installed. Bigger models understand more but download more: from about 1 GB to about 22 GB.
 
 **What may it do?**
 
@@ -462,7 +469,7 @@ It works with **NVIDIA** (CUDA), **AMD** and **Intel** (Vulkan) cards. With none
 
 **More options:** **Other model** to type a model name yourself, and **Also use built-in graphics** for laptops without a separate graphics card.
 
-**Save settings** saves your choices; if you changed the size, it also downloads the new model. **Set up the AI helper** downloads the AI program (Ollama, about 1.6 GB, once) and the model, into `C:\Users\<you>\.dayz_panel\ollama`.
+**Save settings** saves your choices; if you changed the size, it also downloads the new model. **Set up the AI helper** downloads the AI program (Ollama, about 1.6 GB, once) and the model, into `C:\Users\<you>\.dayz_panel\ollama` (Linux: `~/.dayz_panel/ollama`). Nothing is installed system-wide.
 
 **Safety:** the AI **cannot delete files** and **never sees your passwords**.
 
@@ -566,7 +573,7 @@ Puts a copy of the program **on the server itself** with a private web address, 
 
 ## 14. Where your server can run
 
-### A. On this PC
+### A. On this PC (Windows)
 
 The easiest choice. Pick **This PC** in **Working on**. No login needed.
 
@@ -589,7 +596,17 @@ Good for an old PC that stays on.
 2. Type the address, user, password and server folder.
 3. Pick it in **Working on**, type the password, and press **Connect**.
 
-### C. On a Linux computer or virtual machine (VM)
+### C. On this Linux PC
+
+If DayZ Server Admin itself runs on Linux, **This PC** means this Linux computer. No SSH or login is needed.
+
+1. Pick **This PC** in **Working on** (or choose **On this PC (Linux)** in the setup guide).
+2. Press **Connect**. It asks for **your Linux password**. That's only for the admin steps (sudo): adding the server's system service and opening the firewall. It's never saved, and you can leave it empty if you only want to look around.
+3. Build the server in **3. New server**. It goes in a folder in your home folder (default `dayzserver`) and runs as your own user, with a service that starts it when the computer starts.
+
+This also works on a Linux **server box** with a desktop: run DayZ Server Admin there and manage its own server as "This PC". To manage it from another PC instead, use **Set up this PC as a server PC → Turn on** on the Linux computer. It installs and switches on the OpenSSH server and, if a firewall is on, allows your home network only. Your system asks for your password in a small window; if it can't show one, the panel shows a line to paste into a terminal.
+
+### D. On a Linux computer or virtual machine (VM)
 
 Best for a server that runs all the time.
 
