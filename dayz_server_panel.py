@@ -250,7 +250,7 @@ def sudo_stdin(cmd):
     """Make every sudo in cmd read its password from stdin, without adding quote marks (Dec 6B)."""
     return _SUDO_WORD.sub("sudo -S", cmd)
 def sudo_hint(out, pw):
-    if re.search(r"(?i)sorry, try again|incorrect password|no password was provided|a password is required|a terminal is required", out or ""):
+    if re.search(r"(?i)sorry, try again|incorrect password|no password was provided|a password is required|a terminal is required|authentication failed|authentication required but not attempted", out or ""):
         out = (out or "") + ("\n[sudo needs this server's password. This server logs in with a key file, so the panel has no password for sudo: type the server's password in the Password box at the top and press Connect again.]" if not pw
                              else "\n[sudo did not accept the password you typed at Connect. Type the right password for this server's user and press Connect again.]")
     return out
@@ -302,7 +302,7 @@ class SSHRemote(Base):
             try: stdin.channel.shutdown_write()
             except Exception: pass
             out = stdout.read().decode("utf-8", "replace"); err = stderr.read().decode("utf-8", "replace")
-            if sudo: err = sudo_hint(err, self.pw)
+            if sudo: out, err = "", sudo_hint(out + err, self.pw)
             return stdout.channel.recv_exit_status(), sudo_clean(out + err)
     def read(self, path):
         with self.lock, self.sftp.open(path, "r") as f: return f.read().decode("utf-8", "replace")
@@ -2685,7 +2685,7 @@ def term_run(b):
     try: tmo = max(5, min(900, int(b.get("timeout") or 60)))
     except (TypeError, ValueError): tmo = 60
     start = "cd " + (shlex.quote(cwd) if cwd else "~") + " 2>/dev/null || cd ~"
-    script = start + "\n" + cmd + "\n__rc=$?\necho; echo '" + TERM_MARK + "'\"$(pwd)\"\nexit $__rc"
+    script = "exec 2>&1\n" + start + "\n" + cmd + "\n__rc=$?\necho; echo '" + TERM_MARK + "'\"$(pwd)\"\nexit $__rc"
     script = script.replace("echo '" + TERM_MARK + "'\"$(pwd)\"", 'echo "' + TERM_MARK + '$(pwd)"')
     try: code, out = r.run(script, sudo=cmd.count("sudo "), timeout=tmo)
     except Exception as e:
@@ -2695,7 +2695,8 @@ def term_run(b):
     i = out.rfind(TERM_MARK)
     if i >= 0:
         newcwd = out[i + len(TERM_MARK):].strip().splitlines()[0] if out[i + len(TERM_MARK):].strip() else cwd
-        out = out[:i].rstrip("\n")
+        after = out[i + len(TERM_MARK):].split("\n", 1)
+        out = out[:i].rstrip("\n") + (("\n" + after[1].strip("\n")) if len(after) > 1 and after[1].strip() else "")
     if len(out) > 200000: out = "[Output cut: showing the last 200,000 characters]\n" + out[-200000:]
     return {"out": out, "code": code, "cwd": newcwd}
 
